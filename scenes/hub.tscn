@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3 uid="uid://c2vbxjujirqum"]
+
+[ext_resource type="Script" uid="uid://bwj4y23pevlde" path="res://scenes/hub.gd" id="1_w6xti"]
+[ext_resource type="FontFile" uid="uid://wi2adx0geq1s" path="res://Fonts/JacquesFrancoisShadow-Regular.ttf" id="2_d1od2"]
+[ext_resource type="Texture2D" uid="uid://cu8mathrvp7w7" path="res://KEY.png" id="2_w6xti"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hcxm3"]
+bg_color = Color(0, 0, 0, 0.380392)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="HUB" type="CanvasLayer"]
+script = ExtResource("1_w6xti")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 18.0
+offset_top = 10.0
+offset_right = 183.0
+offset_bottom = 56.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hcxm3")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 23.0
+offset_top = 18.0
+offset_right = 198.0
+offset_bottom = 183.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_w6xti")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="."]
+offset_left = 63.0
+offset_top = 11.0
+offset_right = 103.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 0.666667, 0.0156863, 1)
+theme_override_fonts/font = ExtResource("2_d1od2")
+theme_override_font_sizes/font_size = 30
+text = "x"
+
+[node name="CoinsLabel" type="Label" parent="."]
+offset_left = 90.0
+offset_top = 2.0
+offset_right = 136.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0.666667, 0.0156863, 1)
+theme_override_fonts/font = ExtResource("2_d1od2")
+theme_override_font_sizes/font_size = 40
+text = "#"
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 111.0
+offset_top = 5.0
+offset_right = 156.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.666667, 0.0156863, 1)
+theme_override_fonts/font = ExtResource("2_d1od2")
+theme_override_font_sizes/font_size = 35
+text = "/4"

@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://dkeoav5fy56os"]
+
+[ext_resource type="Texture2D" uid="uid://cuw41tckiwob4" path="res://SPR_FantasyWarrior_Greeble_Curlicue43_Right.png" id="2_eby5g"]
+[ext_resource type="Texture2D" uid="uid://6os78veys2qj" path="res://SPR_FantasyWarrior_Tracery_Circle01.png" id="3_b4l5o"]
+[ext_resource type="Texture2D" uid="uid://c70kylooq6waa" path="res://SPR_FantasyWarrior_Greeble_Curlicue43_Left.png" id="3_yydjs"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="left" type="TouchScreenButton" parent="."]
+position = Vector2(35, 219)
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("3_yydjs")
+action = "left"
+
+[node name="right" type="TouchScreenButton" parent="."]
+position = Vector2(95, 219)
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("2_eby5g")
+action = "right"
+
+[node name="up" type="TouchScreenButton" parent="."]
+position = Vector2(104, 178)
+rotation = 1.56008
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("3_yydjs")
+action = "up"
+
+[node name="down" type="TouchScreenButton" parent="."]
+position = Vector2(104, 256)
+rotation = 1.57064
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("2_eby5g")
+action = "down"
+
+[node name="SprFantasyWarriorTraceryCircle01" type="Sprite2D" parent="."]
+position = Vector2(85, 236)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("3_b4l5o")

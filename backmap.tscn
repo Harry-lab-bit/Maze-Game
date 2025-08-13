@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdbloehdyeyku"]
+
+[ext_resource type="Texture2D" uid="uid://p11mms4g7g0d" path="res://others/Color__map.png" id="1_v7x5j"]
+[ext_resource type="ArrayMesh" uid="uid://ddmihg7u6haj5" path="res://others/wavy Mountain.obj" id="2_gd5ja"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ylh44"]
+albedo_texture = ExtResource("1_v7x5j")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WavyMountain" type="MeshInstance3D" parent="."]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, -0.456932, 0, 2.08154)
+material_override = SubResource("StandardMaterial3D_ylh44")
+mesh = ExtResource("2_gd5ja")

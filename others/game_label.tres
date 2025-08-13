@@ -1,0 +1,9 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://7aqmu7i5aguc"]
+
+[ext_resource type="Texture2D" uid="uid://xo8lt5i227sp" path="res://SPR_FantasyWarrior_Tracery_Horizontal02.png" id="1_bovpk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bovpk"]
+texture = ExtResource("1_bovpk")
+
+[resource]
+LineEdit/styles/normal = SubResource("StyleBoxTexture_bovpk")

@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://d17qg8r4dl8jt"]
+
+[ext_resource type="Shader" uid="uid://kv6l3myhx8ah" path="res://portal_shader.tres" id="1_81hwi"]
+[ext_resource type="Texture2D" uid="uid://dgheg0gxruk3u" path="res://others/T_VFX_lelu1_tiled.png" id="2_im75g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d76r8"]
+render_priority = 0
+shader = ExtResource("1_81hwi")
+shader_parameter/Color_Intensity = 3.0
+shader_parameter/Portal_Color = Color(0, 0.27451, 1, 1)
+shader_parameter/Speed_X_Y = Vector2(-0.3, 0.3)
+shader_parameter/Portal_Texture = ExtResource("2_im75g")
+
+[sub_resource type="QuadMesh" id="QuadMesh_85sv5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_85sv5"]
+size = Vector3(3, 2, 1)
+
+[node name="VFX" type="Area3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_d76r8")
+mesh = SubResource("QuadMesh_85sv5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0627596)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.0437164, -0.456835)
+shape = SubResource("BoxShape3D_85sv5")

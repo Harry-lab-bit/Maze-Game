@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://c6dhaqm2cnp56"]
+
+[ext_resource type="Texture2D" uid="uid://btt7rfjn3203t" path="res://fire/lsd_defaultMat_Base_Color.jpg" id="1_my26j"]
+[ext_resource type="ArrayMesh" uid="uid://1tcjehaeikxc" path="res://fire/Torch.obj" id="2_o2tjn"]
+[ext_resource type="Shader" uid="uid://dmiritoj4gjen" path="res://scenes/ShaderTorch/torch.gdshader" id="3_o2tjn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3k50"]
+albedo_texture = ExtResource("1_my26j")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3k50"]
+render_priority = 0
+shader = ExtResource("3_o2tjn")
+shader_parameter/detail_strength = 3.0
+shader_parameter/scroll_speed = 1.605
+shader_parameter/fire_height = 1.0
+shader_parameter/fire_shape = 1.5
+shader_parameter/fire_thickness = 2.01
+shader_parameter/fire_sharpness = 1.22
+shader_parameter/intensity = 1.005
+shader_parameter/noise_octaves = 6
+shader_parameter/noise_lacunarity = 3.0
+shader_parameter/noise_gain = 0.5
+shader_parameter/noise_amplitude = 1.0
+shader_parameter/noise_frequency = 1.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_ndh0a"]
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(0.145, 0, 0, 0, 0.145, 0, 0, 0, 0.145, 0, 0, 0)
+
+[node name="Torch" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95761, -1.06919, -2.39327)
+material_override = SubResource("StandardMaterial3D_r3k50")
+mesh = ExtResource("2_o2tjn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.26618, 0, 0, 0, 1.75436, 0, 0, 0, 1.2994, -5.27724, 3.3038, 1.60467)
+material_override = SubResource("ShaderMaterial_r3k50")
+mesh = SubResource("QuadMesh_ndh0a")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000198844, 0, -1.2994, 0, 1.75436, 0, 1.26618, 0, -0.000204062, -5.27724, 3.3038, 1.60467)
+material_override = SubResource("ShaderMaterial_r3k50")
+mesh = SubResource("QuadMesh_ndh0a")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.26618, 0, 0, 0, 1.75436, 0, 0, 0, 1.2994, -5.27724, 3.99537, 1.60467)
+material_override = SubResource("ShaderMaterial_r3k50")
+mesh = SubResource("QuadMesh_ndh0a")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.000198844, 0, -1.2994, 0, 1.75436, 0, 1.26618, 0, -0.000204062, -5.27724, 3.99537, 1.60467)
+material_override = SubResource("ShaderMaterial_r3k50")
+mesh = SubResource("QuadMesh_ndh0a")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.86244, 2.3088, 1.25863)
+light_color = Color(1, 0.8, 0.25098, 1)

@@ -1,0 +1,15 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://q1gvmys14gpu"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gsqoc"]
+load_path = "res://.godot/imported/SPR_FantasyWarrior_Banner04.png-f4fa2f442d8bb385cd3cde929aadbe55.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a2l2q"]
+texture = SubResource("CompressedTexture2D_gsqoc")
+modulate_color = Color(0.524408, 0.488591, 0.452591, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mvgv6"]
+texture = SubResource("CompressedTexture2D_gsqoc")
+
+[resource]
+Button/styles/hover = SubResource("StyleBoxTexture_a2l2q")
+Button/styles/normal = SubResource("StyleBoxTexture_mvgv6")

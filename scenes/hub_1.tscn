@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwyrjes22opq5"]
+
+[ext_resource type="Script" uid="uid://5kcdums30nly" path="res://scenes/hub_1.gd" id="1_tivey"]
+[ext_resource type="Texture2D" uid="uid://cu8mathrvp7w7" path="res://KEY.png" id="2_upkmb"]
+[ext_resource type="FontFile" uid="uid://wi2adx0geq1s" path="res://Fonts/JacquesFrancoisShadow-Regular.ttf" id="3_bc14m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5dwu"]
+bg_color = Color(0, 0, 0, 0.380392)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="Hub_1" type="CanvasLayer"]
+script = ExtResource("1_tivey")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 210.0
+offset_bottom = 63.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j5dwu")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 27.0
+offset_top = 16.0
+offset_right = 252.0
+offset_bottom = 241.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_upkmb")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 73.0
+offset_top = 9.0
+offset_right = 113.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(1, 0.666667, 0.0156863, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_bc14m")
+theme_override_font_sizes/font_size = 30
+text = "x"
+
+[node name="CoinsLabel" type="Label" parent="."]
+offset_left = 103.0
+offset_top = 6.0
+offset_right = 143.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(1, 0.666667, 0.0156863, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_bc14m")
+theme_override_font_sizes/font_size = 40
+text = "0"
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 122.0
+offset_top = 11.0
+offset_right = 165.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 0.666667, 0.0156863, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_bc14m")
+theme_override_font_sizes/font_size = 35
+text = "/5"

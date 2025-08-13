@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://milnxk5xbp0o"]
+
+[ext_resource type="PackedScene" uid="uid://j2q7g5dc41tr" path="res://scenes/main_player.tscn" id="1_s3esy"]
+[ext_resource type="Script" uid="uid://dulasm57s4gai" path="res://scenes/main_player.gd" id="2_72e8q"]
+[ext_resource type="PackedScene" uid="uid://dh4ng77xqn5tb" path="res://scenes/main_joy.tscn" id="3_d2op2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72e8q"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d2op2"]
+material = SubResource("StandardMaterial3D_72e8q")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0rdsr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_72e8q"]
+size = Vector3(20.0522, 1, 14.4617)
+
+[node name="MainGame" type="Node3D"]
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="boc" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.43746, 0.376532, -2.66293)
+mesh = SubResource("BoxMesh_d2op2")
+skeleton = NodePath("../..")
+
+[node name="box" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.63216, 0.415719, 0.929905)
+mesh = SubResource("BoxMesh_d2op2")
+skeleton = NodePath("../..")
+
+[node name="floor" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(10.0657, 0, 0, 0, 2.09544, 0, 0, 0, 7.44755, 0, 0, 0)
+mesh = SubResource("PlaneMesh_0rdsr")
+skeleton = NodePath("../..")
+
+[node name="MainPlayer" parent="." instance=ExtResource("1_s3esy")]
+transform = Transform3D(-0.00499779, 0, 0.000148592, 0, 0.005, 0, -0.000148592, 0, -0.00499779, 0, 0.420717, 4.69255)
+script = ExtResource("2_72e8q")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.163837, 0, 0, 0, 1, 0.0217359, 0.0309443, 0.260864)
+shape = SubResource("BoxShape3D_72e8q")
+
+[node name="MainJoy" parent="." instance=ExtResource("3_d2op2")]

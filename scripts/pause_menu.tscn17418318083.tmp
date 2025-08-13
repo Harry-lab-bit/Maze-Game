@@ -1,0 +1,154 @@
+[gd_scene load_steps=3 format=3 uid="uid://06hv2ighfuum"]
+
+[ext_resource type="Script" uid="uid://bvilp8or46p4j" path="res://scripts/pause_menu.gd" id="1_gq160"]
+[ext_resource type="FontFile" uid="uid://dotwdg5ux5jbn" path="res://Fonts/ManufacturingConsent-Regular.ttf" id="1_prdx0"]
+
+[node name="UI" type="CanvasLayer"]
+process_mode = 3
+layer = 2
+script = ExtResource("1_gq160")
+
+[node name="Pause" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ui" type="ColorRect" parent="Pause"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.356565, 0.356565, 0.356565, 1)
+
+[node name="title" type="Label" parent="Pause/ui"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -77.0
+offset_right = 77.0
+offset_bottom = 72.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 46
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Pause/ui"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = -123.0
+offset_right = 164.0
+offset_bottom = 141.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause/ui/Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 13.0
+offset_top = -82.5
+offset_right = -11.0
+offset_bottom = 90.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="restart" type="Button" parent="Pause/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 31
+text = "Restart"
+
+[node name="continue" type="Button" parent="Pause/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 31
+text = "Continue"
+
+[node name="menu" type="Button" parent="Pause/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 30
+text = "Menu
+"
+
+[node name="Failed" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ui" type="ColorRect" parent="Failed"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.356565, 0.356565, 0.356565, 1)
+
+[node name="title" type="Label" parent="Failed/ui"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.0
+offset_top = 59.0
+offset_right = 69.0
+offset_bottom = 131.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 46
+text = "Failed"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Failed/ui"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -64.0
+offset_right = 156.0
+offset_bottom = 131.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Failed/ui/Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 13.0
+offset_top = -82.5
+offset_right = -11.0
+offset_bottom = 90.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="restart" type="Button" parent="Failed/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 31
+text = "Restart"
+
+[node name="menu" type="Button" parent="Failed/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 30
+text = "Menu
+"
+
+[connection signal="pressed" from="Pause/ui/Panel/VBoxContainer/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Pause/ui/Panel/VBoxContainer/continue" to="." method="_on_continue_pressed"]

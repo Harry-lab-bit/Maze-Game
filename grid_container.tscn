@@ -1,0 +1,59 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqo4mdqeiywyc"]
+
+[ext_resource type="PackedScene" uid="uid://c28vgxm40l0d3" path="res://scenes/level_button.tscn" id="1_rxlgd"]
+
+[node name="GridContainer" type="GridContainer"]
+custom_minimum_size = Vector2(266, 158)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -426.0
+offset_bottom = -142.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 5
+
+[node name="LevelButton" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton2" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton3" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton4" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton5" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton6" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton7" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton8" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton9" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton10" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton11" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton12" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton13" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton14" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2
+
+[node name="LevelButton15" parent="." instance=ExtResource("1_rxlgd")]
+layout_mode = 2

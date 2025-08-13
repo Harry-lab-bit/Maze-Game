@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dg0bp6wd2qb7r"
+path="res://.godot/imported/Bhoot coming ringtone  Bhoot live this place ringtone, and you see bhoot who to come out ringtone.mp3-c74cb37ee9ec4b62c265825469849a25.mp3str"
+
+[deps]
+
+source_file="res://music/Bhoot coming ringtone  Bhoot live this place ringtone, and you see bhoot who to come out ringtone.mp3"
+dest_files=["res://.godot/imported/Bhoot coming ringtone  Bhoot live this place ringtone, and you see bhoot who to come out ringtone.mp3-c74cb37ee9ec4b62c265825469849a25.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,141 @@
+[gd_scene load_steps=10 format=3 uid="uid://du7fbtf3kw3mo"]
+
+[ext_resource type="Script" uid="uid://dcyb033op4ic1" path="res://scenes/level_select.gd" id="1_chg43"]
+[ext_resource type="Texture2D" uid="uid://b8xj1hba76nx1" path="res://addons/Window.png" id="2_chg43"]
+[ext_resource type="Texture2D" uid="uid://d1qcrhgleku71" path="res://scenes/BG.png" id="2_r77uv"]
+[ext_resource type="Texture2D" uid="uid://ccq4j6ikaer16" path="res://Button.png" id="3_r77uv"]
+[ext_resource type="PackedScene" uid="uid://cqo4mdqeiywyc" path="res://grid_container.tscn" id="4_4nqmc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7plkq"]
+atlas = ExtResource("2_chg43")
+region = Rect2(1001, 2026, 769, 619)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckc44"]
+atlas = ExtResource("2_chg43")
+region = Rect2(1320, 56, 352, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2xx4"]
+atlas = ExtResource("3_r77uv")
+region = Rect2(197, 2716, 181, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htctk"]
+atlas = ExtResource("3_r77uv")
+region = Rect2(197, 2498, 181, 189)
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_chg43")
+
+[node name="BackGround" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_r77uv")
+expand_mode = 1
+
+[node name="LevelMenu" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -150.0
+offset_right = 160.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_7plkq")
+expand_mode = 1
+
+[node name="title" type="TextureRect" parent="LevelMenu"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -93.0
+offset_top = 10.0
+offset_right = 84.0
+offset_bottom = 51.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_ckc44")
+expand_mode = 1
+
+[node name="BackButton" type="TextureButton" parent="LevelMenu"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -31.0
+offset_right = 26.0
+offset_bottom = 24.0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_o2xx4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ClipControl" type="Control" parent="LevelMenu"]
+clip_contents = true
+custom_minimum_size = Vector2(266, 158)
+layout_mode = 1
+anchor_left = 0.077
+anchor_top = 0.29
+anchor_right = 0.895
+anchor_bottom = 0.827
+offset_left = 0.199997
+offset_right = -3.05176e-05
+offset_bottom = -0.100006
+
+[node name="GridScroller" type="HBoxContainer" parent="LevelMenu/ClipControl"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" parent="LevelMenu/ClipControl/GridScroller" instance=ExtResource("4_4nqmc")]
+layout_mode = 2
+
+[node name="GridContainer2" parent="LevelMenu/ClipControl/GridScroller" instance=ExtResource("4_4nqmc")]
+layout_mode = 2
+
+[node name="GridContainer3" parent="LevelMenu/ClipControl/GridScroller" instance=ExtResource("4_4nqmc")]
+layout_mode = 2
+
+[node name="GridContainer4" parent="LevelMenu/ClipControl/GridScroller" instance=ExtResource("4_4nqmc")]
+layout_mode = 2
+
+[node name="GridContainer5" parent="LevelMenu/ClipControl/GridScroller" instance=ExtResource("4_4nqmc")]
+layout_mode = 2
+
+[node name="GridContainer6" parent="LevelMenu/ClipControl/GridScroller" instance=ExtResource("4_4nqmc")]
+layout_mode = 2
+
+[node name="NextButton" type="TextureButton" parent="LevelMenu"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -30.0
+offset_right = 35.0
+offset_bottom = 25.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_htctk")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="LevelMenu/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="LevelMenu/NextButton" to="." method="_on_next_button_pressed"]

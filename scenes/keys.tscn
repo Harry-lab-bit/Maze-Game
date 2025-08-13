@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://digfrrq7v3e6y"]
+
+[ext_resource type="Script" uid="uid://owecws7gnclt" path="res://scenes/coin_4.gd" id="1_00f3c"]
+[ext_resource type="PackedScene" uid="uid://bj6c241b54wg2" path="res://key_hub.glb" id="1_wyaa8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_00f3c"]
+size = Vector3(60.6143, 104.912, 53.4594)
+
+[node name="Keys" type="Area3D"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+script = ExtResource("1_00f3c")
+
+[node name="mesh" parent="." instance=ExtResource("1_wyaa8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7991, 0, 2.27367)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.01128, 51.9561, 1.28454)
+shape = SubResource("BoxShape3D_00f3c")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

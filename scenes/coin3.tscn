@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0aokhnmm3h87"]
+
+[ext_resource type="PackedScene" uid="uid://bl27w36ejnl6a" path="res://others/Coin.fbx" id="1_7ugn6"]
+[ext_resource type="Texture2D" uid="uid://cwnuvlefvy6nv" path="res://others/Coin2_BaseColor.jpg" id="2_x4sok"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x4sok"]
+albedo_texture = ExtResource("2_x4sok")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ugn6"]
+size = Vector3(0.953125, 1.42966, 0.408729)
+
+[node name="Coin" instance=ExtResource("1_7ugn6")]
+transform = Transform3D(0.48, 0, 0, 0, 0.48, 0, 0, 0, 0.48, 0, 0, 0)
+
+[node name="Coin" parent="." index="0"]
+transform = Transform3D(100, 0, 0, 0, 100, -4.37114e-06, 0, 4.37114e-06, 100, 0, 0.018551, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_x4sok")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(0.945001, 0, 0, 0, 0.945001, 0, 0, 0, 0.945001, 0.0234375, 0.769144, -0.0127943)
+shape = SubResource("BoxShape3D_7ugn6")

@@ -1,0 +1,151 @@
+[gd_scene load_steps=8 format=3 uid="uid://cvkr6fjxn5mce"]
+
+[ext_resource type="PackedScene" uid="uid://cpiikave7evpd" path="res://animations/aimy.gltf" id="1_3vyb7"]
+[ext_resource type="PackedScene" uid="uid://dh4ng77xqn5tb" path="res://scenes/main_joy.tscn" id="2_g2els"]
+
+[sub_resource type="GDScript" id="GDScript_onrkg"]
+script/source = "extends CharacterBody3D
+
+const WALK_SPEED = 5.0
+const RUN_SPEED = 15.0
+const GRAVITY = 24.8
+const LOOK_SENSITIVITY = 0.01
+
+# Mouse Camera Rotation
+@onready var camera_holder: Node3D = $\"Camera Holder\"
+@onready var camera: Camera3D = $\"Camera Holder/Camera3D\" 
+@onready var anim_player = $Walking/AnimationPlayer
+@onready var model = $Walking
+
+func _ready():
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func _input(event: InputEvent):
+	if event is InputEventMouseMotion:
+		# ✅ Only horizontal (Y-axis) rotation allowed
+		camera_holder.rotate_y(-event.relative.x * LOOK_SENSITIVITY)
+
+func _physics_process(delta):
+	var input_vector = Input.get_vector(\"left\", \"right\", \"up\", \"down\")
+
+	# ✅ Movement direction only depends on camera_holder's yaw
+	var direction = Vector3.ZERO
+	if input_vector != Vector2.ZERO:
+		var forward = -camera_holder.global_transform.basis.z
+		var right = camera_holder.global_transform.basis.x
+		direction = (right * input_vector.x + forward * input_vector.y).normalized()
+
+	# Lock any unwanted rotation
+	camera_holder.rotation.x = 0
+	camera_holder.rotation.z = 0
+
+	# Apply gravity
+	if not is_on_floor():
+		velocity.y -= GRAVITY * delta
+	else:
+		velocity.y = 0.0
+
+	# Movement speed
+	var is_run_mode = Input.is_action_pressed(\"ui_accept\")
+	var speed = RUN_SPEED if is_run_mode else WALK_SPEED
+
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
+	move_and_slide()
+
+	# Rotate model to face movement
+	if direction.length() > 0.1:
+		var target_rot = atan2(direction.x, direction.z)
+		model.rotation.y = lerp_angle(model.rotation.y, target_rot, 0.2)
+
+	# Animation control
+	if direction.length() > 0:
+		if is_run_mode:
+			if anim_player.current_animation != \"FastRun0\":
+				anim_player.play(\"FastRun0\")
+		else:
+			if anim_player.current_animation != \"Walking0\":
+				anim_player.play(\"Walking0\")
+	else:
+		if anim_player.current_animation != \"Idle0\":
+			anim_player.play(\"Idle0\")
+
+
+#
+#func _on_left_button_pressed() -> void:
+	#Input.action_press(\"right\")
+#
+#
+#func _on_left_button_released() -> void:
+	#Input.action_release(\"right\")
+#
+#
+#func _on_right_button_2_pressed() -> void:
+	#Input.action_press(\"left\")
+#
+#
+#func _on_right_button_2_released() -> void:
+	#Input.action_release(\"left\")
+#
+#
+#func _on_up_button_pressed() -> void:
+	#Input.action_press(\"up\")
+#
+#
+#func _on_up_button_released() -> void:
+		#Input.action_release(\"up\")
+#
+#
+#func _on_down_button_pressed() -> void:
+		#Input.action_press(\"down\")
+#
+#
+#func _on_down_button_released() -> void:
+		#Input.action_release(\"down\")
+
+
+func _on_texture_button_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://scenes/main_menu.tscn\")
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2els"]
+size = Vector3(0.0524071, 0.161039, 0.0411742)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g2els"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_qhqgy"]
+sky_material = SubResource("ProceduralSkyMaterial_g2els")
+
+[sub_resource type="Environment" id="Environment_dqkch"]
+background_mode = 2
+sky = SubResource("Sky_qhqgy")
+tonemap_mode = 2
+
+[node name="Player" type="CharacterBody3D"]
+transform = Transform3D(-0.999904, 0, 0.0138573, 0, 1, 0, -0.0138573, 0, -0.999904, 0.00859499, 0.0350389, 0)
+script = SubResource("GDScript_onrkg")
+
+[node name="Walking" parent="." instance=ExtResource("1_3vyb7")]
+transform = Transform3D(0.000994251, 0, -0.00010708, 0, 0.001, 0, 0.00010708, 0, 0.000994251, 0, 0.239159, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00427729, 0.248412, 0.00780997)
+shape = SubResource("BoxShape3D_g2els")
+
+[node name="Camera Holder" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.0436294)
+
+[node name="Camera3D" type="Camera3D" parent="Camera Holder"]
+transform = Transform3D(-0.999816, -0.00941214, -0.0167365, -0.0115512, 0.99109, 0.132691, 0.0153385, 0.13286, -0.991016, -0.00417739, 0.0364465, -0.15276)
+
+[node name="MainJoy" parent="." instance=ExtResource("2_g2els")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dqkch")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.999349, -0.00620649, -0.0355539, 0.025544, 0.817563, 0.575273, 0.0254971, -0.575806, 0.817189, -3.80838, 5.63814, -0.36295)
+light_energy = 0.1
+shadow_enabled = true

@@ -1,0 +1,186 @@
+[gd_scene load_steps=9 format=3 uid="uid://06hv2ighfuum"]
+
+[ext_resource type="Script" uid="uid://bvilp8or46p4j" path="res://scripts/pause_menu.gd" id="1_gq160"]
+[ext_resource type="FontFile" uid="uid://dotwdg5ux5jbn" path="res://Fonts/ManufacturingConsent-Regular.ttf" id="1_prdx0"]
+[ext_resource type="Texture2D" uid="uid://ccivu0n4bg5qs" path="res://others/SPR_FantasyWarrior_Banner04.png" id="3_7htyk"]
+[ext_resource type="Texture2D" uid="uid://ccq4j6ikaer16" path="res://Button.png" id="3_ge5bi"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y72sm"]
+texture = ExtResource("3_7htyk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s1krw"]
+texture = ExtResource("3_7htyk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bob8p"]
+texture = ExtResource("3_7htyk")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7htyk"]
+atlas = ExtResource("3_ge5bi")
+region = Rect2(606, 2280, 181, 189)
+
+[node name="UI" type="CanvasLayer"]
+process_mode = 3
+layer = 2
+script = ExtResource("1_gq160")
+
+[node name="Pause" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ui" type="ColorRect" parent="Pause"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.356565, 0.356565, 0.356565, 1)
+
+[node name="title" type="Label" parent="Pause/ui"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -77.0
+offset_right = 77.0
+offset_bottom = 72.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 46
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Pause/ui"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = -123.0
+offset_right = 164.0
+offset_bottom = 141.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause/ui/Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 13.0
+offset_top = -82.5
+offset_right = -11.0
+offset_bottom = 90.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="restart" type="Button" parent="Pause/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 31
+theme_override_styles/normal = SubResource("StyleBoxTexture_y72sm")
+text = "Restart"
+
+[node name="continue" type="Button" parent="Pause/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 31
+theme_override_styles/normal = SubResource("StyleBoxTexture_s1krw")
+text = "Continue"
+
+[node name="menu" type="Button" parent="Pause/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_bob8p")
+text = "Menu
+"
+
+[node name="Failed" type="CanvasLayer" parent="Pause"]
+layer = 2
+
+[node name="ui" type="ColorRect" parent="Pause/Failed"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.356565, 0.356565, 0.356565, 1)
+
+[node name="title" type="Label" parent="Pause/Failed/ui"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.0
+offset_top = 59.0
+offset_right = 69.0
+offset_bottom = 131.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 46
+text = "Failed"
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="Pause/Failed/ui"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -64.0
+offset_right = 156.0
+offset_bottom = 131.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause/Failed/ui/Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 13.0
+offset_top = -82.5
+offset_right = -11.0
+offset_bottom = 90.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="restart" type="Button" parent="Pause/Failed/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 31
+text = "Restart"
+
+[node name="menu" type="Button" parent="Pause/Failed/ui/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_prdx0")
+theme_override_font_sizes/font_size = 30
+text = "Menu
+"
+
+[node name="MobilePauseButton" type="TextureButton" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 372.0
+offset_top = 34.0
+offset_right = 579.0
+offset_bottom = 234.0
+grow_horizontal = 2
+scale = Vector2(0.16, 0.16)
+texture_normal = SubResource("AtlasTexture_7htyk")
+
+[connection signal="pressed" from="Pause/ui/Panel/VBoxContainer/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Pause/ui/Panel/VBoxContainer/continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Pause/ui/Panel/VBoxContainer/menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="MobilePauseButton" to="." method="_on_mobile_pause_button_pressed"]

@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://d2xouwjvkr7e7"]
+
+[ext_resource type="PackedScene" uid="uid://bxx44tohxotxj" path="res://scenes/practice.tscn" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://dp3cwi8vkgwmh" path="res://scenes/practice.gd" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://dh4ng77xqn5tb" path="res://scenes/main_joy.tscn" id="3_sugp2"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jyhfs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tbgi4"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tefeu"]
+material = SubResource("StandardMaterial3D_tbgi4")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0wfyh"]
+size = Vector3(1.9776, 1, 1)
+
+[node name="Main" type="Node3D"]
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="floor" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(7.20659, 0, 0, 0, 1, 0, 0, 0, 5.53458, 0.382061, 0, 0)
+mesh = SubResource("PlaneMesh_jyhfs")
+skeleton = NodePath("../..")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Ground"]
+
+[node name="Camera3D" type="DirectionalLight3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 0.62129, 0.783581, 0, -0.783581, 0.62129, -0.0456776, 0.682788, 1.60169)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.322665, 0, 0, 0, 0.252837, 0, 0, 0, 0.349657, 0, 0.15089, -0.72604)
+mesh = SubResource("BoxMesh_tefeu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.322665, 0, 0, 0, 0.252837, 0, 0, 0, 0.349657, 1.13725, 0.15089, -0.00547844)
+mesh = SubResource("BoxMesh_tefeu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.322665, 0, 0, 0, 0.252837, 0, 0, 0, 0.349657, -0.714149, 0.15089, 0.294821)
+mesh = SubResource("BoxMesh_tefeu")
+
+[node name="Practice" parent="." instance=ExtResource("1_0wfyh")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.211248, 0.902276)
+script = ExtResource("2_sugp2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1.98105, 0, 0, 0, 0.0264019, 0, 0, 0, 3.56379, 0.37934, 0, 0)
+shape = SubResource("BoxShape3D_0wfyh")
+
+[node name="MainJoy" parent="." instance=ExtResource("3_sugp2")]
+
+[node name="MainJoy2" parent="." instance=ExtResource("3_sugp2")]
